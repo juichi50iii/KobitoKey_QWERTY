@@ -18,6 +18,109 @@ Layer 3 AUTO MOUSE
 
 ---
 
+## 🔧 このリポジトリ（カスタム版）について
+
+本リポジトリは [juichi50iii/KobitoKey_QWERTY](https://github.com/juichi50iii/KobitoKey_QWERTY) をベースにした個人カスタマイズ版です。  
+上記の初期設定から、以下の独自レイヤー拡張やキー変更を行っています（実際の設定は [`config/KobitoKey.keymap`](./config/KobitoKey.keymap) を参照）：
+
+- **Layer 4（SCROLL）**: スクロール ＆ 片手ショートカット（タブ操作・音量・仮想デスクトップ等）
+- **Layer 5（DPI/SNIPE）**: トラックボール精密操作（DPI 1/3 ホールド）
+- **Layer 6（WINDOW）**: ウィンドウ整理 ＆ アプリ切替（[Spectacle](https://www.spectacleapp.com/) 連携）
+
+---
+
+## 🎹 現在のカスタムキーマップ一覧
+
+> 凡例: 青帯 = 長押しでレイヤー移動 / 黄帯 = 長押しで修飾キー・別機能 / `▽` = 透過（下のレイヤーのキーが有効）
+
+### コンボ（同時押し）一覧
+
+| キー1 | キー2 | 位置 | 出力 | 説明 |
+|:-----:|:-----:|:----:|:----:|:-----|
+| Q | W | 0+1 | `ESC` | エスケープ |
+| A | S | 10+11 | `TAB` | タブ |
+| D | F | 12+13 | `英数` | 英数切り替え（Mac） |
+| J | K | 16+17 | `かな` | かな切り替え（Mac） |
+| U / MB1 | O / MB2 | 6+8 | `Ctrl+↓` | アプリウィンドウ一覧（Mission Control） |
+| BS | ENT | 35+36 | `RCTRL` | 右Ctrl |
+| ENT | RSHFT | 36+37 | `RCMD` | 右Command |
+
+### Layer 0: DEFAULT（QWERTY）
+
+> アクセス方法: 起動時の基本レイヤー / Layer 3 の `to 0` キーで復帰
+
+![Layer 0 DEFAULT](./docs/keymap_layer0.svg)
+
+### Layer 1: NUMBER（数字 ＆ 矢印）
+
+> アクセス方法: Layer 0 の `⏎`（キー36）長押し
+
+![Layer 1 NUMBER](./docs/keymap_layer1.svg)
+
+### Layer 2: FUNCTION（Bluetooth ＆ ファンクションキー）
+
+> アクセス方法: Layer 0 の `Space`（キー33）長押し
+
+![Layer 2 FUNCTION](./docs/keymap_layer2.svg)
+
+- **BT 1〜5**: Bluetooth 接続先の切り替え（プロファイル 0〜4）
+- **BT CLR / BT ALL**: 現在のペアリング解除 / 全ペアリング解除
+
+### Layer 3: MOUSE（オートマウス）
+
+> アクセス方法: 右手トラックボールを動かすと自動で切り替え（AUTO MOUSE）  
+> ※ キー17（`K`）は透過のため、Layer 0 の長押し `Layer 6` もそのまま利用可能
+
+![Layer 3 MOUSE](./docs/keymap_layer3.svg)
+
+### Layer 4: SCROLL ＆ SHORTCUTS
+
+> アクセス方法: Layer 0 / Layer 3 の `I`（キー7）長押し、または Layer 3 の `MB3`（キー7）長押し
+
+![Layer 4 SCROLL](./docs/keymap_layer4.svg)
+
+### Layer 5: DPI / SNIPE（精密モード）
+
+> アクセス方法: Layer 3 の `P`（キー9）長押し中のみ有効  
+> すべて透過（`▽`）のため Layer 3 のクリック（MB1/MB2/MB3）等を維持したまま、トラックボールの感度を 1/3 に下げて精密操作が可能
+
+![Layer 5 DPI](./docs/keymap_layer5.svg)
+
+### Layer 6: WINDOW（ウィンドウ整理）
+
+> アクセス方法: Layer 0 / Layer 3 の `K`（キー17）長押し  
+> ⚠️ ウィンドウ整理キーは **[Spectacle](https://www.spectacleapp.com/)（無料アプリ）** のデフォルトショートカットに基づいています
+
+![Layer 6 WINDOW](./docs/keymap_layer6.svg)
+
+| キー位置 | 動作 | ショートカット |
+|:--------:|:-----|:---------------|
+| 15 | 左上寄せ | `Cmd+Ctrl+←` |
+| 16 | 右上寄せ | `Cmd+Ctrl+→` |
+| 18 | アプリ切替 | `Cmd+Tab` |
+| 25 | 左下寄せ | `Cmd+Ctrl+Shift+←` |
+| 26 | 右下寄せ | `Cmd+Ctrl+Shift+→` |
+| 35 | 最大化 | `Cmd+Opt+F` |
+| 36 | 左寄せ | `Cmd+Opt+←` |
+| 37 | 短押し: 右寄せ / 長押し: `Shift` | `Cmd+Opt+→` / `RSHFT` |
+
+### レイヤー遷移図
+
+```text
+Layer 0 (DEFAULT)
+├── I 長押し       → Layer 4 (SCROLL)
+├── K 長押し       → Layer 6 (WINDOW)
+├── Space 長押し   → Layer 2 (FUNCTION)
+├── Enter 長押し   → Layer 1 (NUMBER)
+└── トラックボール → Layer 3 (MOUSE)
+         ├── I / MB3 長押し → Layer 4 (SCROLL)
+         ├── K 長押し       → Layer 6 (WINDOW) ※ Layer 0 の設定が透過で有効
+         ├── P 長押し       → Layer 5 (DPI/SNIPE)
+         └── to 0           → Layer 0 (DEFAULT) に戻る
+```
+
+---
+
 ## 📖 初心者向け 設定ファイル解説ドキュメント
 
 このセクションでは、自作キーボード「小人キー」のキーマップやトラックボール設定をスムーズにカスタマイズできるよう、各設定ファイルのコード全文と行ごとの詳細な解説をまとめています。  
